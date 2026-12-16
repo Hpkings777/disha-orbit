@@ -5,6 +5,16 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="description" content="DishaOrbit helps students understand school subjects, study options and possible career pathways in simple language.">
 <meta name="theme-color" content="#f7f8f6">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23315e4e'/%3E%3Ctext x='32' y='44' font-size='34' text-anchor='middle' fill='%23f5f1e7'%3E%E2%9C%A6%3C/text%3E%3C/svg%3E">
+<link rel="canonical" href="https://disha-orbit.vercel.app/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="DishaOrbit">
+<meta property="og:title" content="DishaOrbit | Your Future, Your Direction">
+<meta property="og:description" content="A simple guide for students in Classes 9-12: understand your interests, explore subjects, streams, careers and study routes in plain language.">
+<meta property="og:url" content="https://disha-orbit.vercel.app/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="DishaOrbit | Your Future, Your Direction">
+<meta name="twitter:description" content="Not sure what to study next? Start here. Plain-language guidance for Classes 9-12.">
 <title>DishaOrbit | Your Future, Your Direction</title>
 <style>
 :root{--ink:#24332f;--muted:#5f6e65;--line:#e1e8e3;--soft:#f2f6f2;--violet:#4f7166;--vd:#3f6257;--vs:#eaf1ed;--coral:#8d5a4d;--cs:#f6ece8;--teal:#789b8f;--ts:#e8f1ed;--gold:#80683c;--gs:#f5f1e7;--blue:#7f96a8;--bs:#edf2f5;--pink:#b58d9b;--ps:#f4edf0;--green:#789481;--grs:#ebf1ec;--shadow:0 18px 48px rgba(36,58,48,.08);--card:#ffffff;--cardg:rgba(255,255,255,.96);--bg:#f7f8f6;--body:#4b5b53;--input:#fcfdfc;--hdr:rgba(249,251,249,.94)}
@@ -895,6 +905,95 @@ body{background:var(--bg);font-size:16px;line-height:1.65}
 .affordability-caution{font-size:.78rem;color:var(--muted);line-height:1.6;margin:12px 0 0}
 @media(max-width:760px){.result-career-streams,.result-affordability-grid{grid-template-columns:1fr}.result-careers-panel,.result-affordability-panel{padding:16px}.result-career-stream{padding:13px}}
 
+/* ===== DishaOrbit polish layer: fluid motion + spacing (vanilla) ===== */
+:root{--ease:cubic-bezier(.22,.9,.28,1);--ease-spring:cubic-bezier(.34,1.4,.4,1)}
+::selection{background:#cfe0d6;color:#1d332a}
+html{scroll-behavior:smooth}
+body{-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+.section{padding-block:clamp(46px,7vw,86px)}
+.section-heading{margin-bottom:clamp(28px,4vw,44px)}
+.section-heading p{max-width:620px;margin-inline:auto}
+.hero{padding-block:clamp(48px,7vw,84px) clamp(30px,4vw,48px)}
+.hero h1 span{background:linear-gradient(100deg,#315e4e,#6b9a86,#b18a3c,#315e4e);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:heroGradient 7s ease-in-out infinite}
+@keyframes heroGradient{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+.eyebrow{letter-spacing:.09em}
+.app-intro{padding-block:clamp(34px,5vw,58px) clamp(18px,3vw,28px)}
+/* view + panel transitions */
+@keyframes viewIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.view-enter{animation:viewIn .45s var(--ease) both}
+.panel-enter{animation:viewIn .38s var(--ease) both}
+@keyframes cardIn{from{opacity:0;transform:translateY(16px) scale(.985)}to{opacity:1;transform:none}}
+.lgrid>.lcard:not(.career-card),.cards3>*,.hub-grid>*,.stream-grid>*,.plain-start-grid>*,.journey-grid>*,.result-career-streams>*,.affordability-grid>*{animation:cardIn .55s var(--ease) both}
+.lgrid>*:nth-child(2),.cards3>*:nth-child(2),.hub-grid>*:nth-child(2),.stream-grid>*:nth-child(2),.plain-start-grid>*:nth-child(2),.journey-grid>*:nth-child(2),.result-career-streams>*:nth-child(2),.affordability-grid>*:nth-child(2){animation-delay:.06s}
+.lgrid>*:nth-child(3),.cards3>*:nth-child(3),.hub-grid>*:nth-child(3),.stream-grid>*:nth-child(3),.plain-start-grid>*:nth-child(3),.journey-grid>*:nth-child(3),.affordability-grid>*:nth-child(3){animation-delay:.12s}
+.lgrid>*:nth-child(4),.cards3>*:nth-child(4),.hub-grid>*:nth-child(4),.stream-grid>*:nth-child(4),.affordability-grid>*:nth-child(4){animation-delay:.18s}
+.lgrid>*:nth-child(5),.cards3>*:nth-child(5),.hub-grid>*:nth-child(5),.affordability-grid>*:nth-child(5){animation-delay:.24s}
+.lgrid>*:nth-child(6),.cards3>*:nth-child(6),.hub-grid>*:nth-child(6),.affordability-grid>*:nth-child(6){animation-delay:.3s}
+#cList.careers-enter .career-card{animation:cardIn .5s var(--ease) both}
+#cList.careers-enter .career-card:nth-child(2){animation-delay:.05s}
+#cList.careers-enter .career-card:nth-child(3){animation-delay:.1s}
+#cList.careers-enter .career-card:nth-child(4){animation-delay:.15s}
+#cList.careers-enter .career-card:nth-child(5){animation-delay:.2s}
+#cList.careers-enter .career-card:nth-child(6){animation-delay:.25s}
+/* card micro-interactions */
+.stream-card,.hub-card,.lcard,.guidance-start-card,.plain-step,.journey-step,.trust-strip div,.stat,.result-career-stream,.affordability-option{transition:transform .35s var(--ease),box-shadow .35s var(--ease),border-color .35s var(--ease)}
+.stream-card:hover,.hub-card:hover,.lcard:hover,.guidance-start-card:hover,.plain-step:hover,.journey-step:hover,.trust-strip div:hover,.stat:hover,.result-career-stream:hover,.affordability-option:hover{transform:translateY(-4px);border-color:#b9cec2;box-shadow:0 18px 38px rgba(36,58,48,.1)}
+.hub-card:active,.guidance-start-card:active,.plain-step:active{transform:translateY(-1px) scale(.99)}
+.stat b{font-size:clamp(1.7rem,3vw,2.3rem)}
+/* buttons: shine + press + ripple */
+.btn{position:relative;overflow:hidden;transition:transform .25s var(--ease),box-shadow .25s var(--ease),background .25s var(--ease)}
+.btn::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.35) 50%,transparent 65%);transform:translateX(-120%);transition:transform .6s var(--ease);pointer-events:none}
+.btn:hover::after{transform:translateX(120%)}
+.btn:active{transform:translateY(0) scale(.97)}
+.btn .ripple{position:absolute;border-radius:50%;background:rgba(255,255,255,.45);transform:scale(0);animation:ripple .55s var(--ease) forwards;pointer-events:none}
+@keyframes ripple{to{transform:scale(2.6);opacity:0}}
+/* nav underline */
+.nav-links a{position:relative}
+.nav-links a::after{content:"";position:absolute;left:13px;right:13px;bottom:5px;height:2px;border-radius:2px;background:var(--vd);transform:scaleX(0);transform-origin:left;transition:transform .3s var(--ease)}
+.nav-links a:hover::after{transform:scaleX(1)}
+.nav-links a.nav-cta::after{display:none}
+.brand-icon{display:inline-grid;place-items:center;transition:transform .5s var(--ease-spring)}
+.brand:hover .brand-icon{transform:rotate(90deg) scale(1.08)}
+.icon-btn{transition:transform .25s var(--ease),background .25s,border-color .25s}
+.icon-btn:hover{transform:translateY(-2px)}
+.icon-btn:active{transform:scale(.92)}
+/* tabs + inputs */
+.tab{transition:transform .25s var(--ease),background .25s,color .25s,border-color .25s,box-shadow .25s}
+.tab:hover{transform:translateY(-2px)}
+.tab[aria-selected="true"]{transform:translateY(-1px)}
+.input{transition:border-color .25s,box-shadow .25s,background .25s}
+.input:focus{border-color:#7fa893;box-shadow:0 0 0 4px rgba(127,168,147,.18)}
+.pick,.chip,.tag{transition:transform .2s var(--ease),background .2s,border-color .2s,color .2s}
+.pick:hover,.chip:hover{transform:translateY(-2px)}
+.pick:active,.chip:active{transform:scale(.97)}
+/* FAQ + dialog + toast */
+.faq details{transition:border-color .3s,box-shadow .3s}
+.faq details[open]{border-color:#b9cec2;box-shadow:0 12px 28px rgba(36,58,48,.07)}
+.faq details[open] p{animation:viewIn .35s var(--ease) both}
+dialog#palette[open]{animation:dialogIn .32s var(--ease-spring) both}
+@keyframes dialogIn{from{opacity:0;transform:translateY(16px) scale(.97)}to{opacity:1;transform:none}}
+#toast{transition:transform .45s var(--ease-spring),opacity .35s var(--ease)}
+#toTop{transition:transform .35s var(--ease-spring),opacity .3s}
+#toTop:hover{transform:translateY(-4px)}
+/* sticky result flow guide */
+.result-flow-guide{position:sticky;top:76px;z-index:30;background:var(--cardg);backdrop-filter:blur(12px);box-shadow:0 10px 28px rgba(36,58,48,.08)}
+.result-flow-guide>div{transition:transform .3s var(--ease),background .3s}
+.result-flow-guide>div:hover{transform:translateY(-2px)}
+/* reveal refinement */
+.rv{transition:opacity .7s var(--ease),transform .7s var(--ease)}
+/* career save button pop */
+.career-save-btn{transition:transform .25s var(--ease-spring),background .25s,color .25s}
+.career-save-btn:active{transform:scale(.94)}
+@media(max-width:640px){
+ .section{padding-block:40px}
+ .result-flow-guide{top:66px}
+ .lcard,.stream-card,.hub-card{padding:18px}
+}
+@media(prefers-reduced-motion:reduce){
+ .view-enter,.panel-enter,.lgrid>.lcard,.cards3>*,.hub-grid>*,.stream-grid>*,.plain-start-grid>*,.journey-grid>*,#cList.careers-enter .career-card,.hero h1 span,dialog#palette[open],.faq details[open] p{animation:none!important}
+ .btn::after{display:none}
+}
+
 </style>
 <meta name="dishaorbit-build" content="DishaOrbit Assessment Results 1.5 — Clear post-assessment stream, career and study pathway flow, 16 December 2026">
 </head>
@@ -1267,15 +1366,23 @@ function saveAssessmentHistory(payload,ranking){
 }
 
 const views={home:$("view-home"),assess:$("view-assess"),results:$("view-results"),learn:$("view-learn"),dashboard:$("view-dashboard"),missions:$("view-missions"),passport:$("view-passport")};
-function show(name,anchor,tab){
+function routeHash(name,anchor,tab){
+  if(name==="home")return anchor&&anchor!=="top"?"#/home/"+anchor:"#/home";
+  if(name==="learn")return "#/learn/"+(tab||curTab||"guides");
+  return "#/"+name;
+}
+function show(name,anchor,tab,fromRoute){
   Object.entries(views).forEach(([k,el])=>el.hidden=k!==name);
+  const activeView=views[name];
+  if(activeView&&!REDUCE){activeView.classList.remove("view-enter");void activeView.offsetWidth;activeView.classList.add("view-enter")}
+  if(!fromRoute){const h=routeHash(name,anchor,tab);if(location.hash!==h)history.pushState(null,"",h)}
   $("navLinks").classList.remove("open");$("menuToggle").setAttribute("aria-expanded","false");
   if(name==="home"&&anchor&&anchor!=="top"){const t=$(anchor);if(t)setTimeout(()=>t.scrollIntoView({behavior:REDUCE?"auto":"smooth"}),40)}
   else window.scrollTo({top:0,behavior:"auto"});
   if(name==="home")$("resumeBtn").hidden=!load();
   if(name==="results")initResults();
   if(name==="assess"&&$("success").hidden)buildStep();
-  if(name==="learn")openTab(tab||curTab);
+  if(name==="learn")openTab(tab||curTab,true);
   if(name==="dashboard")initDashboard();
   if(name==="missions")renderMissions();
   if(name==="passport")renderOrbitPassport();
@@ -1663,7 +1770,7 @@ function assessmentCareerOptionsHTML(d,stage){
   const saved=typeof getCareerShortlist==="function"?new Set(getCareerShortlist().map(x=>x.toLowerCase())):new Set();
   return `<article class="result-career-stream"><div class="result-career-stream-head"><div><h3>${stream.icon} ${esc(stream.name)}</h3><small>${stage==="junior"?(index===0?"Closest match to your answers":"Another stream worth exploring"):(ids.length===1?"Your selected current stream":"Related subject pathway to compare")}</small></div>${match?`<span class="badge">${match.total}% indicator</span>`:""}</div><p>${esc(stream.tag)}</p><div class="result-career-list">${careerNames.map(name=>`<span class="result-career-item"><span>${esc(name)}</span><button type="button" data-result-career="${esc(name)}" aria-pressed="${saved.has(name.toLowerCase())}">${saved.has(name.toLowerCase())?"✓ Saved":"＋ Save"}</button></span>`).join("")}</div></article>`;
  }).join("");
- return `<section class="result-careers-panel" aria-labelledby="resultCareerHeading"><div class="result-panel-heading"><p class="kicker">YOUR STREAM → CAREER MAP</p><h2 id="resultCareerHeading">${stage==="junior"?"Where could these streams lead?":"Where could your subject pathway lead?"}</h2><p>Explore different careers connected with your strongest stream options. Save ideas that interest you, even if you are not ready to choose one. You can enter other ideas in the full career explorer too.</p></div><div class="result-career-streams">${rows}</div><div class="result-career-actions"><button class="btn btn-primary" type="button" data-go="learn" data-tab="careers">Explore all 88 career profiles →</button><button class="btn btn-secondary" type="button" data-open-career-custom>＋ Add my own career idea</button></div><p class="result-career-footnote">A stream does not lock you into one career. Some careers accept more than one subject background; others require specific subjects, entrance tests, recognised qualifications, licences or further study. A lower match indicator does not mean a career is impossible.</p></section>`;
+ return `<section class="result-careers-panel" aria-labelledby="resultCareerHeading"><div class="result-panel-heading"><p class="kicker">YOUR STREAM → CAREER MAP</p><h2 id="resultCareerHeading">${stage==="junior"?"Where could these streams lead?":"Where could your subject pathway lead?"}</h2><p>Explore different careers connected with your strongest stream options. Save ideas that interest you, even if you are not ready to choose one. You can enter other ideas in the full career explorer too.</p></div><div class="result-career-streams">${rows}</div><div class="result-career-actions"><button class="btn btn-primary" type="button" data-go="learn" data-tab="careers">Explore all ${CAREERS.length} career profiles →</button><button class="btn btn-secondary" type="button" data-open-career-custom>＋ Add my own career idea</button></div><p class="result-career-footnote">A stream does not lock you into one career. Some careers accept more than one subject background; others require specific subjects, entrance tests, recognised qualifications, licences or further study. A lower match indicator does not mean a career is impossible.</p></section>`;
 }
 function affordableHigherEducationHTML(stage){
  const early=stage==="planning";
@@ -1893,10 +2000,12 @@ function bindScholarships(){
  [stage,grade,status,state].forEach(el=>el.addEventListener("change",update));search.addEventListener("input",update);update();
 }
 
-function openTab(id){
+function openTab(id,fromRoute){
   if(!TABS.some(t=>t[0]===id))id="guides";curTab=id;
   tabsEl.querySelectorAll(".tab").forEach(b=>b.setAttribute("aria-selected",b.dataset.tabid===id));
   panel.innerHTML=({guides:tGuides,smart:tSmartSubject,careers:tCareers,compare:tCompare,subjects:tSubjects,scholarships:tScholarships,myths:tMyths,skills:tSkills,plan:tPlan,families:tFamilies,trust:tTrust,study:tStudy,style:tStyle,glossary:tGlossary})[id]();
+  if(!REDUCE){panel.classList.remove("panel-enter");void panel.offsetWidth;panel.classList.add("panel-enter")}
+  if(!fromRoute&&!views.learn.hidden){const h="#/learn/"+id;if(location.hash!==h)history.pushState(null,"",h)}
   if(id==="smart")bindSmartSubject();if(id==="careers")bindCareers();if(id==="compare")bindCompare();if(id==="subjects")bindSubjects();if(id==="scholarships")bindScholarships();if(id==="skills")bindPassport();if(id==="plan")bindPlan();if(id==="study")bindStudy();if(id==="style")bindStyle();if(id==="glossary")bindGlossary();
   refreshSaveButtons();
 }
@@ -2246,6 +2355,7 @@ function bindCareers(){
  shortlist.addEventListener("click",event=>{const button=event.target.closest("[data-remove-career]");if(!button)return;changeCareerShortlist(button.dataset.removeCareer,true);render()});
  customAdd.addEventListener("click",addCustom);customInput.addEventListener("keydown",event=>{if(event.key==="Enter"){event.preventDefault();addCustom()}});
  render();
+ if(!REDUCE&&list){list.classList.add("careers-enter");setTimeout(()=>list.classList.remove("careers-enter"),900)}
 }
 
 function tCompare(){
@@ -2539,8 +2649,25 @@ function setTheme(t){document.documentElement.dataset.theme=t;const b=$("themeBt
 setTheme(lget(THKEY,"light"));
 $("themeBtn").addEventListener("click",()=>{const t=document.documentElement.dataset.theme==="dark"?"light":"dark";setTheme(t);lset(THKEY,t);award("theme")});
 
+document.addEventListener("click",e=>{
+  const b=e.target.closest(".btn");if(!b||REDUCE)return;
+  const r=b.getBoundingClientRect(),d=Math.max(r.width,r.height),sp=document.createElement("span");
+  sp.className="ripple";sp.style.width=sp.style.height=d+"px";
+  sp.style.left=(e.clientX-r.left-d/2)+"px";sp.style.top=(e.clientY-r.top-d/2)+"px";
+  b.appendChild(sp);setTimeout(()=>sp.remove(),600);
+});
+function routeFromHash(){
+  const parts=location.hash.replace(/^#\/?/,"").split("/").filter(Boolean);
+  const name=parts[0]||"home";
+  if(name==="home"){show("home",parts[1]&&parts[1]!=="home"?parts[1]:null,null,true);return true}
+  if(name==="learn"){show("learn",null,parts[1]||"guides",true);return true}
+  if(views[name]){show(name,null,null,true);return true}
+  return false;
+}
+window.addEventListener("popstate",()=>{if(!routeFromHash())show("home",null,null,true)});
+window.addEventListener("hashchange",()=>{if(location.hash.startsWith("#/"))routeFromHash()});
 renderBadges();
-show("home");
+if(!routeFromHash())show("home",null,null,true);
 $("resumeBtn").hidden=!load();
 })();
 </script>

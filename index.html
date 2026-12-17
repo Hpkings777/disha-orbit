@@ -5,16 +5,16 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="description" content="DishaOrbit helps students understand school subjects, study options and possible career pathways in simple language.">
 <meta name="theme-color" content="#f7f8f6">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23315e4e'/%3E%3Ctext x='32' y='44' font-size='34' text-anchor='middle' fill='%23f5f1e7'%3E%E2%9C%A6%3C/text%3E%3C/svg%3E">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%233f6257'/%3E%3Cpath d='M32 12l5 15 15 5-15 5-5 15-5-15-15-5 15-5z' fill='%23fff'/%3E%3C/svg%3E">
 <link rel="canonical" href="https://disha-orbit.vercel.app/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="DishaOrbit">
 <meta property="og:title" content="DishaOrbit | Your Future, Your Direction">
-<meta property="og:description" content="A simple guide for students in Classes 9-12: understand your interests, explore subjects, streams, careers and study routes in plain language.">
+<meta property="og:description" content="Free, student-friendly guidance on streams, careers and higher-education routes for Classes 9–12.">
 <meta property="og:url" content="https://disha-orbit.vercel.app/">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="DishaOrbit | Your Future, Your Direction">
-<meta name="twitter:description" content="Not sure what to study next? Start here. Plain-language guidance for Classes 9-12.">
+<meta name="twitter:description" content="Explore your interests, study options, careers and affordable higher-education routes.">
 <title>DishaOrbit | Your Future, Your Direction</title>
 <style>
 :root{--ink:#24332f;--muted:#5f6e65;--line:#e1e8e3;--soft:#f2f6f2;--violet:#4f7166;--vd:#3f6257;--vs:#eaf1ed;--coral:#8d5a4d;--cs:#f6ece8;--teal:#789b8f;--ts:#e8f1ed;--gold:#80683c;--gs:#f5f1e7;--blue:#7f96a8;--bs:#edf2f5;--pink:#b58d9b;--ps:#f4edf0;--green:#789481;--grs:#ebf1ec;--shadow:0 18px 48px rgba(36,58,48,.08);--card:#ffffff;--cardg:rgba(255,255,255,.96);--bg:#f7f8f6;--body:#4b5b53;--input:#fcfdfc;--hdr:rgba(249,251,249,.94)}
@@ -994,8 +994,26 @@ dialog#palette[open]{animation:dialogIn .32s var(--ease-spring) both}
  .btn::after{display:none}
 }
 
+/* v1.6 refinements: robust tablet navigation and safe sample-result preview */
+.site-header{padding-left:max(16px,calc((100% - 1320px)/2));padding-right:max(16px,calc((100% - 1320px)/2))}
+.nav-links a{white-space:nowrap}
+@media(min-width:861px){.nav-links{gap:2px}.nav-links a{padding:9px 10px;font-size:.82rem}}
+@media(min-width:861px) and (max-width:1219px){
+  .menu-toggle{display:block}
+  .nav-links{position:absolute;top:100%;left:12px;right:12px;flex-direction:column;align-items:stretch;padding:12px;border-radius:18px;background:var(--card);box-shadow:0 20px 50px rgba(36,58,48,.14);display:none;gap:2px}
+  .nav-links.open{display:flex}
+  .nav-links a{text-align:left;border-radius:12px;font-size:.9rem;padding:10px 12px}
+}
+.demo-banner{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 16px;margin:0 0 16px;padding:12px 16px;border:1px solid var(--line);border-left:4px solid var(--gold);border-radius:14px;background:var(--gs);color:var(--ink);font-size:.92rem}
+.demo-banner[hidden]{display:none}
+.demo-actions{display:flex;flex-wrap:wrap;gap:8px}
+.demo-actions [aria-pressed="true"]{outline:2px solid var(--teal);outline-offset:1px}
+.demo-actions .btn-secondary{color:var(--ink);background:var(--card);border:1px solid var(--line)}
+[data-theme="dark"] .btn-secondary{color:var(--ink);border-color:var(--line)}
+@media print{.demo-banner{display:none!important}}
+
 </style>
-<meta name="dishaorbit-build" content="DishaOrbit Assessment Results 1.5 — Clear post-assessment stream, career and study pathway flow, 16 December 2026">
+<meta name="dishaorbit-build" content="DishaOrbit Quality Upgrade 1.6 + entrance-card linking + UI polish — Sample previews, responsive navigation and comparison fix, 17 December 2026">
 </head>
 <body>
 <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -1029,6 +1047,7 @@ dialog#palette[open]{animation:dialogIn .32s var(--ease-spring) both}
       <div class="hero-buttons">
         <a href="#assessment" class="btn btn-primary" data-go="assess">Start with a few questions →</a>
         <a href="#streams" class="btn btn-secondary" data-nav="streams">See study choices</a>
+        <button class="btn btn-secondary" id="heroDemo" type="button" data-demo="10">▶ See a sample result</button>
       </div>
       <p class="hero-note"><span>✓</span> You stay in control. DishaOrbit offers ideas; it does not choose your future for you.</p>
     </div>
@@ -1055,10 +1074,10 @@ dialog#palette[open]{animation:dialogIn .32s var(--ease-spring) both}
     <div><span>🌱</span><strong>Understand Strengths</strong></div><div><span>🧭</span><strong>Discover Your Direction</strong></div>
   </section>
   <section class="stats" aria-label="What DishaOrbit offers">
-    <div class="stat"><b data-count="streams">0</b><span>Education pathways</span></div>
-    <div class="stat"><b data-count="careers">0</b><span>Career profiles in the guide</span></div>
-    <div class="stat"><b data-count="skills">0</b><span>Future skills to try</span></div>
-    <div class="stat"><b data-count="steps">0</b><span>Easy assessment steps</span></div>
+    <div class="stat"><b data-count="streams">7</b><span>Education pathways</span></div>
+    <div class="stat"><b data-count="careers">88</b><span>Career profiles in the guide</span></div>
+    <div class="stat"><b data-count="skills">8</b><span>Future skills to try</span></div>
+    <div class="stat"><b data-count="steps">5</b><span>Easy assessment steps</span></div>
   </section>
 
   <section class="section rv" id="progress">
@@ -1233,6 +1252,10 @@ dialog#palette[open]{animation:dialogIn .32s var(--ease-spring) both}
     <div class="btnrow center"><button class="btn btn-primary" type="button" data-go="assess">Take the assessment →</button><button class="btn btn-secondary" id="demoBtn" type="button">Preview with sample answers</button></div>
   </section>
   <div id="results" hidden>
+    <div class="demo-banner" id="demoBanner" role="status" hidden>
+      <span><b>Sample student.</b> You are viewing example answers, not your own. The preview does not replace your assessment or save sample answers.</span>
+      <span class="demo-actions"><button class="btn btn-secondary btn-sm" type="button" data-demo="10" id="demoBtn10" aria-pressed="false">Class 10 sample</button><button class="btn btn-secondary btn-sm" type="button" data-demo="12" id="demoBtn12" aria-pressed="false">Class 12 sample</button><button class="btn btn-primary btn-sm" type="button" data-go="assess">Take the real assessment →</button></span>
+    </div>
     <div class="notice"><span aria-hidden="true">💡</span><span><b>Guidance, not a decision.</b> These are exploration indicators based on your answers—not scientific probabilities, ability scores or predictions. You can consider more than one stream and change your mind as you learn.</span></div>
     <section class="card top" aria-labelledby="pt"><p class="kicker">Your answers</p><h2 id="pt">What you told us</h2><p class="sub" id="pline"></p>
       <div class="pgrid"><div><h4>Favourite and enjoyed subjects</h4><div class="tags" id="pSub"></div></div><div><h4>Strongest subject interest</h4><div class="tags" id="pMost"></div></div><div><h4>Interests</h4><div class="tags" id="pInt"></div></div><div><h4>Strengths</h4><div class="tags" id="pStr"></div></div><div><h4>Challenges and goals</h4><div class="tags" id="pGoal"></div></div></div></section>
@@ -1821,8 +1844,10 @@ function renderSeniorPathway(d){
  <div class="full"><h3>Build your application and scholarship evidence folder</h3><ul class="why">
  <li>Academic mark sheets and entrance-test scorecards</li><li>Competition, sports, arts, volunteering and leadership certificates</li><li>Project links, portfolio, prototypes or research work where relevant</li><li>Income, domicile and other certificates only where a scheme asks for them</li><li>Recommendation letters and identity/admission documents as required by the college</li></ul></div>`;
 }
-function initResults(){const d=load();if(d&&d.basic&&d.subjects)render(d);else{$("results").hidden=true;$("empty").hidden=false}}
-function render(d){
+function initResults(){const db=$("demoBanner");if(db)db.hidden=true;const jsonButton=$("jsonBtn");if(jsonButton)jsonButton.disabled=false;const d=load();if(d&&d.basic&&d.subjects)render(d);else{$("results").hidden=true;$("empty").hidden=false}}
+function render(d,options={}){
+  const preview=options.preview===true;
+  if(!preview&&typeof cmpSeeded!=="undefined")cmpSeeded=false;
   ordered=analyse(d);$("empty").hidden=true;$("results").hidden=false;
   const senior=["11","12"].includes(String(d.basic.classLevel));
   $("resultFlowStage1").textContent=senior?"Review your subject pathway":"Compare stream options";
@@ -1855,7 +1880,8 @@ function render(d){
   refreshSaveButtons();
   setTimeout(()=>{document.querySelectorAll("#view-results .bar i").forEach(b=>b.style.width=b.dataset.w+"%");document.querySelectorAll(".rg").forEach(c=>c.style.strokeDashoffset=c.dataset.t)},120);
   window.DishaOrbitRecommendations={generatedAt:new Date().toISOString(),method:"rule-based, transparent weights",studentStage:["11","12"].includes(String(d.basic.classLevel))?"senior-secondary course and career pathway guidance":"senior-school stream exploration",answers:d,ranking:ordered.map(r=>({stream:r.s.name,compatibility:r.total,subjects:rd(r.subj),interests:rd(r.inti),strengths:rd(r.stre),goals:rd(r.goal),challengeAdjustment:-r.pen,reasons:r.why}))};
-  try{sessionStorage.setItem(RKEY,JSON.stringify(window.DishaOrbitRecommendations))}catch(e){}
+  const jsonButton=$("jsonBtn");if(jsonButton)jsonButton.disabled=preview;
+  if(!preview){try{sessionStorage.setItem(RKEY,JSON.stringify(window.DishaOrbitRecommendations))}catch(e){}}
 }
 document.addEventListener("click",e=>{const b=e.target.closest("[data-journey]");if(!b)return;const action=b.dataset.journey;if(action==="top"){if(ordered&&ordered.length)openStream(0);return}if(action==="compare")show("learn",null,"compare");if(action==="plan")show("learn",null,"plan")});
 const dlg=$("dlg");
@@ -1876,7 +1902,18 @@ $("retake").addEventListener("click",()=>{
 });
 $("printBtn").addEventListener("click",()=>window.print());
 $("jsonBtn").addEventListener("click",()=>{if(!window.DishaOrbitRecommendations)return;const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(window.DishaOrbitRecommendations,null,2)],{type:"application/json"}));a.download="careercompass-results.json";a.click();URL.revokeObjectURL(a.href)});
-$("demoBtn").addEventListener("click",()=>render({basic:{name:"Sample Student",classLevel:"10",currentStream:"Not applicable yet"},subjects:{favourite:["Mathematics","Computer Science","Economics"],enjoy:["Physics","Business Studies"],challenging:["History"]},interests:["Computers and technology","Business and entrepreneurship"],strengths:["Problem-solving","Logical thinking","Leadership"],goals:{careerInterests:["Engineering and technology","Entrepreneurship"],custom:["Game design"]}}));
+const DEMOS={
+ "10":{basic:{name:"Sample Student",classLevel:"10",currentStream:"Not applicable yet"},subjects:{favourite:["Mathematics","Computer Science","Economics"],mostInterested:"Mathematics",enjoy:["Physics","Business Studies"],challenging:["History"]},interests:["Computers and technology","Business and entrepreneurship"],strengths:["Problem-solving","Logical thinking","Leadership"],goals:{careerInterests:["Engineering and technology","Entrepreneurship"],custom:["Game design"]}},
+ "12":{basic:{name:"Sample Student",classLevel:"12",currentStream:"Science (PCM)"},subjects:{favourite:["Physics","Mathematics","Computer Science"],mostInterested:"Computer Science",enjoy:["Chemistry","English"],challenging:["Biology"]},interests:["Computers and technology","Science and research"],strengths:["Problem-solving","Logical thinking","Curiosity"],goals:{careerInterests:["Engineering and technology","Science and research"],custom:["Artificial intelligence"]}}
+};
+function runDemo(level){
+ const d=DEMOS[level]||DEMOS["10"];
+ show("results");render(d,{preview:true});
+ const banner=$("demoBanner");if(banner){banner.hidden=false;banner.dataset.level=level;banner.querySelectorAll("[data-demo]").forEach(button=>button.setAttribute("aria-pressed",button.dataset.demo===level?"true":"false"));}
+ window.scrollTo({top:0,behavior:"auto"});
+}
+document.addEventListener("click",event=>{const button=event.target.closest("[data-demo]");if(!button)return;event.preventDefault();runDemo(button.dataset.demo)});
+$("demoBtn").addEventListener("click",()=>runDemo("10"));
 
 function getPlan(){const p=lget(PLKEY,{});return{streams:p.streams||[],done:p.done||[],notes:p.notes||""}}
 function setPlan(p){return lset(PLKEY,p)}
@@ -2358,7 +2395,9 @@ function bindCareers(){
  if(!REDUCE&&list){list.classList.add("careers-enter");setTimeout(()=>list.classList.remove("careers-enter"),900)}
 }
 
+let cmpSel=[],cmpSeeded=false;
 function tCompare(){
+  if(!cmpSeeded){cmpSeeded=true;if(typeof ordered!=="undefined"&&ordered&&ordered.length>1)cmpSel=ordered.slice(0,2).map(x=>x.s.id)}
   return '<div class="card top"><p class="kicker">Side by side</p><h2>Compare up to three streams</h2><p class="sub">Select streams to compare. This is a starting point for discussion, not a ranking.</p><div class="cmp-pick" id="cmpPick" role="group" aria-label="Choose streams to compare">'+S.map(s=>'<button type="button" class="pick chip" data-cmp="'+s.id+'" aria-pressed="'+cmpSel.includes(s.id)+'">'+s.icon+' '+esc(s.name)+'</button>').join("")+'</div><div id="cmpTable"></div></div>';
 }
 function drawCompare(){

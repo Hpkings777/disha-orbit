@@ -165,6 +165,7 @@ h4{margin:0 0 9px;font-size:.75rem;letter-spacing:.09em;text-transform:uppercase
 .sub{margin:0 0 18px;color:var(--muted);font-size:.93rem}
 .tags{display:flex;flex-wrap:wrap;gap:7px}
 .tag{padding:6px 11px;border-radius:999px;background:var(--card);border:1px solid var(--line);color:var(--body);font-size:.77rem;font-weight:700}
+.career-tag-btn{cursor:pointer;font-family:inherit}.career-tag-btn:hover{transform:translateY(-1px);border-color:var(--accent,#7c5cff)}
 .tag.i{background:var(--vs);border-color:#dad4ff;color:var(--vd)}.tag.s{background:var(--ts);border-color:#c8f0ea;color:#17675a}.tag.g{background:var(--gs);border-color:#f5e2b3;color:#806638}.tag.c{background:var(--cs);border-color:#ffd5cf;color:#b33f34}
 [data-theme="dark"] .tag.s{color:#5eead4}[data-theme="dark"] .tag.g{color:#f7cf75}[data-theme="dark"] .tag.c{color:#ff9d92}
 .note{display:flex;gap:10px;align-items:flex-start;margin-top:14px;padding:12px 14px;border:1px solid var(--line);border-radius:13px;background:var(--soft);color:var(--muted);font-size:.82rem}
@@ -1663,12 +1664,27 @@ const careerPathwayOutput=$("careerPathwayOutput");
 function renderCareerPathway(id){
   const stream=S.find(item=>item.id===id);if(!stream||!careerPathwayOutput)return;
   if(careerPathwayPicker)careerPathwayPicker.querySelectorAll("[data-career-path]").forEach(button=>button.setAttribute("aria-pressed",String(button.dataset.careerPath===id)));
-  careerPathwayOutput.innerHTML='<article class="career-pathway-card"><div class="career-pathway-title"><span class="career-pathway-icon" aria-hidden="true">'+stream.icon+'</span><div><h3>'+esc(stream.name)+'</h3><p>'+esc(stream.tag)+'</p></div></div><div class="career-pathway-block"><h4>Career directions to explore · '+stream.careers.length+' examples</h4><div class="tags">'+stream.careers.map(career=>'<span class="tag g">'+esc(career)+'</span>').join("")+'</div></div><div class="career-pathway-subjects"><h4>Subjects to explore</h4><p>'+stream.subjects.map(esc).join(" · ")+'</p></div><p class="career-pathway-note">These are examples across professional, specialist and skill-based work. A career may be open through more than one route, and some roles need a specific degree, licence, registration, portfolio or further training. Always verify the exact current requirements.</p><div class="career-pathway-actions"><button class="btn btn-primary" type="button" data-go="learn" data-tab="careers">Browse career profiles and make a shortlist →</button></div></article>';
+  careerPathwayOutput.innerHTML='<article class="career-pathway-card"><div class="career-pathway-title"><span class="career-pathway-icon" aria-hidden="true">'+stream.icon+'</span><div><h3>'+esc(stream.name)+'</h3><p>'+esc(stream.tag)+'</p></div></div><div class="career-pathway-block"><h4>Career directions to explore · '+stream.careers.length+' examples</h4><div class="tags">'+stream.careers.map(career=>'<button class="tag g career-tag-btn" type="button" data-stream-career="'+esc(career)+'" aria-label="Explore '+esc(career)+' in career profiles">'+esc(career)+' →</button>').join("")+'</div></div><div class="career-pathway-subjects"><h4>Subjects to explore</h4><p>'+stream.subjects.map(esc).join(" · ")+'</p></div><p class="career-pathway-note">These are examples across professional, specialist and skill-based work. A career may be open through more than one route, and some roles need a specific degree, licence, registration, portfolio or further training. Always verify the exact current requirements.</p><div class="career-pathway-actions"><button class="btn btn-primary" type="button" data-go="learn" data-tab="careers">Browse career profiles and make a shortlist →</button></div></article>';
 }
 if(careerPathwayPicker){
   careerPathwayPicker.innerHTML=S.map(stream=>'<button class="career-pathway-choice" type="button" data-career-path="'+stream.id+'" aria-pressed="'+(stream.id===S[0].id)+'">'+stream.icon+' '+esc(stream.name)+'</button>').join("");
   careerPathwayPicker.addEventListener("click",event=>{const button=event.target.closest("[data-career-path]");if(button)renderCareerPathway(button.dataset.careerPath)});
   renderCareerPathway(S[0].id);
+}
+if(careerPathwayOutput){
+  careerPathwayOutput.addEventListener("click",event=>{
+    const button=event.target.closest("[data-stream-career]");if(!button)return;
+    const name=button.dataset.streamCareer||"";if(!name)return;
+    const exact=(typeof CAREERS!=="undefined")&&CAREERS.some(c=>c[1].toLowerCase()===name.toLowerCase());
+    const term=exact?name:name.replace(/\(.*?\)/g,"").trim().split(/\s+/)[0].replace(/[^A-Za-z-]/g,"");
+    show("learn",null,"careers");
+    setTimeout(()=>{
+      const search=$("cSearch"),category=$("cCategory");
+      if(category)category.value="All areas";
+      if(search){search.value=term;search.dispatchEvent(new Event("input",{bubbles:true}));}
+      document.querySelector(".career-tools")?.scrollIntoView({behavior:REDUCE?"auto":"smooth",block:"center"});
+    },60);
+  });
 }
 const KW=[[/doctor|medic|nurs|health|dent|pharm|vet|bio|surg|physio|neuro/i,{pcb:3,pcmb:1.5}],[/engineer|robot|software|\bai\b|machine|aero|aviation|pilot|space|cod|program|cyber|data|app|game|electronic|mechanic/i,{pcm:3,pcmb:1,cwm:.5}],[/business|startup|entrepreneur|financ|bank|invest|market|trader|econom|ca\b|account/i,{cwm:2.5,cwo:3}],[/law|lawyer|ias|ips|civil|politic|journal|psych|teach|writer|social|histor|diplomat|counsel|author/i,{hum:3.5}],[/design|art|anim|film|music|fashion|photo|dance|architect|ux|creator|video|youtube/i,{hum:2,voc:2.5}],[/sport|athlet|coach|fitness|cricket|football|yoga|trainer|chef|hotel|tour|electric|skill|trade/i,{voc:3.5}],[/environment|climate|marine|ecolog|wildlife|agri|research|scien/i,{pcb:2,pcmb:2,pcm:.8}]];
 function analyse(d){

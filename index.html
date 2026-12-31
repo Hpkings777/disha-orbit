@@ -1362,6 +1362,7 @@ dialog#palette[open]{animation:dialogIn .32s var(--ease-spring) both}
   <p>Explore your interests. Understand your choices. Shape your future — one informed step at a time.</p>
   <div class="footlinks"><a href="#view-learn" data-go="learn" data-tab="guides">Stream guides</a><a href="#view-learn" data-go="learn" data-tab="careers">Careers</a><a href="#view-learn" data-go="learn" data-tab="study">Study tools</a><a href="#view-learn" data-go="learn" data-tab="glossary">Glossary</a><a href="#view-dashboard" data-go="dashboard">My dashboard</a><a href="#view-learn" data-go="learn" data-tab="plan">My plan</a><a href="#view-learn" data-go="learn" data-tab="families">For families</a><a href="#view-learn" data-go="learn" data-tab="scholarships">Scholarships</a><a href="#view-learn" data-go="learn" data-tab="trust">How we decide</a><a href="#view-assess" data-go="assess">Assessment</a></div>
   <p class="credit-line">Developed by Shiv Om</p><p class="copyright">© <span id="year"></span> DishaOrbit. Made for curious minds.</p>
+  <p class="copyright" id="viewerCount" hidden>👀 <span id="viewerCountNum"></span> viewers</p>
 </footer>
 <script>
 (function(){
@@ -2724,6 +2725,22 @@ window.addEventListener("hashchange",()=>{if(location.hash.startsWith("#/"))rout
 renderBadges();
 if(!routeFromHash())show("home",null,null,true);
 $("resumeBtn").hidden=!load();
+})();
+</script>
+<script>
+(function(){
+  try{
+    var counted=false;
+    try{counted=sessionStorage.getItem("dishaorbit-counted")==="1";}catch(e){}
+    var url="https://dishaorbit-viewers.hplabs.workers.dev/count"+(counted?"":"?hit=1");
+    fetch(url).then(function(r){return r.json();}).then(function(d){
+      if(d&&typeof d.count==="number"){
+        document.getElementById("viewerCountNum").textContent=d.count.toLocaleString("en-IN");
+        document.getElementById("viewerCount").hidden=false;
+        try{sessionStorage.setItem("dishaorbit-counted","1");}catch(e){}
+      }
+    }).catch(function(){});
+  }catch(e){}
 })();
 </script>
 </body>
